@@ -43,7 +43,7 @@
     <!-- Default Embedded Configuration (Updated automatically upon HTML export) -->
     <script id="wedding-default-config" type="application/json">
 {
-  "exportedAt": 1795706265020,
+  "exportedAt": 1795707162929,
   "invitationId": "our-wedding-invitation",
   "designStyle": "poster",
   "introAnimation": "hero-fade",
@@ -184,7 +184,7 @@
     "title": "축하의 한마디",
     "subtitle": "두 사람의 새로운 시작을 따뜻한 마음으로 축복해 주세요.",
     "adminPassword": "",
-    "adminPasswordHash": "30674e567694de65944adb6ad407dd5cf8df04df7439501447a370830c9c11d0",
+    "adminPasswordHash": "9fd2eef6a07fcff37c7480b45a1f5f41638e6e30c2cc66a81ea0213f26bddceb",
     "entries": [
       {
         "id": "gb-1",
@@ -1168,7 +1168,7 @@
           let cells = '';
 
           for (let i = 0; i < firstDayOfWeek; i++) {
-            cells += `<div class="h-11"></div>`;
+            cells += `<div class="h-12"></div>`;
           }
 
           for (let d = 1; d <= daysInMonth; d++) {
@@ -1179,9 +1179,9 @@
 
             if (isWeddingDay) {
               cells += `
-                <div class="h-11 flex items-center justify-center">
+                <div class="h-12 flex items-center justify-center">
                   <span
-                    class="w-10 h-10 rounded-full flex items-center justify-center text-[16px] font-semibold tabular-nums shadow-sm"
+                    class="w-11 h-11 rounded-full flex items-center justify-center text-[18.5px] font-semibold tabular-nums shadow-sm"
                     style="background-color: var(--accent); color: var(--accent-contrast);"
                     aria-label="예식일 ${d}일"
                   >${d}</span>
@@ -1189,12 +1189,12 @@
               `;
             } else {
               const colorStyle = isSunday
-                ? 'color: #b85c5c;'
+                ? 'color: #c25b5b;'
                 : isSaturday
                 ? 'color: var(--accent);'
                 : 'color: var(--text-primary);';
               cells += `
-                <div class="h-11 flex items-center justify-center text-[16px] tabular-nums opacity-90" style="${colorStyle}">
+                <div class="h-12 flex items-center justify-center text-[18.5px] tabular-nums" style="${colorStyle}">
                   ${d}
                 </div>
               `;
@@ -1202,16 +1202,16 @@
           }
 
           return `
-            <div class="w-full max-w-[350px] mx-auto">
-              <div class="flex items-baseline justify-between mb-5 px-2">
-                <span class="font-display-face text-[26px] font-medium tracking-tight tabular-nums">${year}. ${String(month + 1).padStart(2, '0')}</span>
-                <span class="text-[13.5px] tracking-widest uppercase" style="color: var(--text-muted);">${dt.toLocaleString('en-US', { month: 'long' })}</span>
+            <div class="w-full max-w-[376px] mx-auto">
+              <div class="flex items-baseline justify-between mb-6 px-2">
+                <span class="font-display-face text-[29px] font-medium tracking-tight tabular-nums">${year}. ${String(month + 1).padStart(2, '0')}</span>
+                <span class="text-[15px] tracking-widest uppercase" style="color: var(--text-secondary);">${dt.toLocaleString('en-US', { month: 'long' })}</span>
               </div>
-              <div class="grid grid-cols-7 text-center text-[14px] font-medium pb-3 mb-2 border-b hairline-divider" style="color: var(--text-muted);">
+              <div class="grid grid-cols-7 text-center text-[17px] font-medium pb-3.5 mb-2.5 border-b hairline-divider" style="color: var(--text-secondary);">
                 ${weekdays
                   .map(
                     (w, idx) =>
-                      `<div style="${idx === 0 ? 'color: #b85c5c;' : ''}">${w}</div>`
+                      `<div style="${idx === 0 ? 'color: #c25b5b;' : ''}">${w}</div>`
                   )
                   .join('')}
               </div>
@@ -1763,7 +1763,7 @@
             }
             try {
               await firebaseHelpers.setDoc(firebaseHelpers.doc(firebaseDb, path, safeId), docPayload);
-              showToast('모든 방문자에게 방명록이 실시간 등록되었습니다.');
+              showToast('축하해주셔서 감사합니다');
               return true;
             } catch (err) {
               handleFirestoreError(err, OperationType.CREATE, `${path}/${safeId}`);
@@ -1782,7 +1782,7 @@
           });
           saveStateToStorage();
           renderApp();
-          showToast('축하 메시지가 등록되었습니다.');
+          showToast('축하해주셔서 감사합니다');
           return true;
         }
 
@@ -2086,13 +2086,13 @@
                 class="hero-anim-1 relative z-10 select-none ${IS_SETTINGS_LOCKED ? '' : 'cursor-pointer '}mb-8"
                 title="웨딩 커버"
               >
-                <p class="font-instrument text-[12.5px] tracking-[0.3em] uppercase mb-2" style="color: #746d60;">
+                <p class="font-instrument text-[14.5px] tracking-[0.28em] uppercase mb-2" style="color: #6b6356;">
                   ${escapeHtml(state.copy.coverSubtitle || 'OUR WEDDING DAY')}
                 </p>
-                <p class="font-instrument text-[27px] sm:text-[29px] tracking-wide" style="color: #1f1c18;">
+                <p class="font-instrument text-[31px] sm:text-[33px] tracking-wide" style="color: #1f1c18;">
                   ${escapeHtml(state.groom.name)} <span class="italic mx-1.5" style="color: #7c7568;">&amp;</span> ${escapeHtml(state.bride.name)}
                 </p>
-                <p class="text-[13.5px] tracking-[0.14em] tabular-nums mt-2" style="color: #5e574b;">
+                <p class="text-[16px] tracking-[0.12em] tabular-nums mt-2" style="color: #4f483d;">
                   ${dtInfo.numericDate} · ${dtInfo.shortDay} · ${dtInfo.timeKor}
                 </p>
               </div>
@@ -2113,10 +2113,10 @@
                   <div
                     class="noir-paper-surface absolute left-1/2 -translate-x-1/2 -top-4 w-[248px] sm:w-[266px] rounded-[2px] px-5 pt-5 pb-12 shadow-[0_14px_28px_rgba(40,34,24,0.22)] border border-stone-300/70 z-10 text-center"
                   >
-                    <p class="font-havana text-[36px] sm:text-[40px] leading-none text-[#1e1c19] mb-1">
+                    <p class="font-havana text-[38px] sm:text-[42px] leading-none text-[#1e1c19] mb-1">
                       ${escapeHtml(letterTitle)}
                     </p>
-                    <p class="font-instrument italic text-[12px] tracking-[0.16em] uppercase text-[#6e6a60]">
+                    <p class="font-instrument italic text-[13.5px] tracking-[0.16em] uppercase text-[#645f55]">
                       ${escapeHtml(state.groom.englishName || state.groom.name)} &amp; ${escapeHtml(state.bride.englishName || state.bride.name)}
                     </p>
                   </div>
@@ -2135,7 +2135,7 @@
                       <div class="aspect-[3/4] w-full overflow-hidden bg-stone-800">
                         ${renderPhoto(groomImg, `${state.groom.name} 폴라로이드 사진`)}
                       </div>
-                      <p class="font-hand-kr text-[15px] text-center text-[#3d3932] mt-1.5 truncate">
+                      <p class="font-hand-kr text-[17px] text-center text-[#3d3932] mt-1.5 truncate">
                         Groom · ${escapeHtml(state.groom.name)}
                       </p>
                     </div>
@@ -2145,7 +2145,7 @@
                       <div class="aspect-[3/4] w-full overflow-hidden bg-stone-800">
                         ${renderPhoto(state.coverImage, `${state.groom.name}과 ${state.bride.name} 커플 폴라로이드`)}
                       </div>
-                      <p class="font-hand-kr text-[15px] text-center text-[#3d3932] mt-1.5 truncate">
+                      <p class="font-hand-kr text-[17px] text-center text-[#3d3932] mt-1.5 truncate">
                         ${escapeHtml(state.groom.name)} ♥ ${escapeHtml(state.bride.name)}
                       </p>
                     </div>
@@ -2154,7 +2154,7 @@
               </div>
 
               <!-- Italic English Fairy-Tale Quote at Bottom -->
-              <p class="hero-anim-3 relative z-10 max-w-[345px] mx-auto mt-3 font-instrument italic text-[16px] leading-relaxed" style="color: #4a4339; text-wrap: balance;">
+              <p class="hero-anim-3 relative z-10 max-w-[355px] mx-auto mt-3 font-instrument italic text-[17.5px] leading-relaxed" style="color: #4a4339; text-wrap: balance;">
                 "${escapeHtml(heroQuote)}"
               </p>
             </section>
@@ -2162,28 +2162,28 @@
             <!-- 2. 초대 인사말 (손편지 톤 짧은 글 + 양가 부모님 + 장남/차녀) -->
             <section id="section-greeting" class="px-5 sm:px-6 py-12">
               <div class="reveal-scale noir-paper-surface rounded-sm px-5 sm:px-6 py-11 text-center shadow-[0_18px_40px_rgba(0,0,0,0.22)] border border-[#e3ddd0]" data-reveal-key="noir-letter">
-                <p class="font-havana text-[34px] leading-none text-[#8d897d] mb-2.5">Dear Guest</p>
-                <h2 class="font-hand-kr text-[29px] text-[#1a1815] mb-6" style="text-wrap: balance;">
+                <p class="font-havana text-[38px] leading-none text-[#8d897d] mb-2.5">Dear Guest</p>
+                <h2 class="font-hand-kr text-[32px] text-[#1a1815] mb-6" style="text-wrap: balance;">
                   ${escapeHtml(state.copy.greetingTitle)}
                 </h2>
 
-                <p class="font-hand-kr text-[21.5px] leading-[1.85] break-keep text-[#272420] mb-9">
+                <p class="font-hand-kr text-[24px] leading-[1.85] break-keep text-[#272420] mb-9">
                   ${nl2br(state.copy.greetingBody)}
                 </p>
 
-                <div class="pt-6 border-t border-[#8d897d]/30 space-y-3 text-[17px] text-[#22201c]">
+                <div class="pt-6 border-t border-[#8d897d]/30 space-y-3 text-[18.5px] text-[#22201c]">
                   <div class="flex items-center justify-center gap-1.5 flex-wrap">
                     <span class="font-semibold">${escapeHtml(state.groom.father)}</span>
                     <span class="text-[#8d897d]">·</span>
                     <span class="font-semibold">${escapeHtml(state.groom.mother)}</span>
-                    <span class="text-[15px] text-[#5c584e]">의 ${escapeHtml(state.groom.relation)}</span>
+                    <span class="text-[16.5px] text-[#5c584e]">의 ${escapeHtml(state.groom.relation)}</span>
                     <span class="font-bold ml-1 text-[#11100e]">${escapeHtml(state.groom.name)}</span>
                   </div>
                   <div class="flex items-center justify-center gap-1.5 flex-wrap">
                     <span class="font-semibold">${escapeHtml(state.bride.father)}</span>
                     <span class="text-[#8d897d]">·</span>
                     <span class="font-semibold">${escapeHtml(state.bride.mother)}</span>
-                    <span class="text-[15px] text-[#5c584e]">의 ${escapeHtml(state.bride.relation)}</span>
+                    <span class="text-[16.5px] text-[#5c584e]">의 ${escapeHtml(state.bride.relation)}</span>
                     <span class="font-bold ml-1 text-[#11100e]">${escapeHtml(state.bride.name)}</span>
                   </div>
                 </div>
@@ -2191,41 +2191,41 @@
             </section>
 
             <!-- 3. SAVE THE DATE (달력 위젯 + D-몇일 실시간 카운터) -->
-            <section id="section-calendar" class="px-6 py-14 text-center border-t hairline-divider">
+            <section id="section-calendar" class="px-5 py-14 text-center border-t hairline-divider">
               <div class="reveal-on-scroll mb-8" data-reveal-key="noir-calendar-head">
-                <p class="font-havana text-[40px] leading-none mb-2" style="color: var(--text-primary);">Save the Date</p>
-                <h2 class="font-instrument text-[clamp(15.5px,4.2vw,22px)] tracking-wide whitespace-nowrap" style="color: var(--text-secondary);">
+                <p class="font-havana text-[44px] leading-none mb-2.5" style="color: var(--text-primary);">Save the Date</p>
+                <h2 class="font-instrument text-[clamp(16px,4.55vw,23px)] tracking-wide whitespace-nowrap" style="color: var(--text-primary);">
                   ${dtInfo.full}
                 </h2>
-                <p class="text-[14px] mt-1.5" style="color: var(--text-muted);">
+                <p class="text-[16px] mt-2" style="color: var(--text-secondary);">
                   ${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}
                 </p>
               </div>
 
-              <div class="reveal-scale surface-card rounded-2xl px-5 py-7 mb-7" data-reveal-key="noir-calendar-card">
+              <div class="reveal-scale surface-card rounded-2xl px-4 sm:px-5 py-7 mb-7" data-reveal-key="noir-calendar-card">
                 ${buildCalendarHtml(state.ceremony.date)}
               </div>
 
               <div class="reveal-on-scroll surface-subtle rounded-2xl px-4 py-6 border hairline-divider" data-reveal-key="noir-dday">
-                <div class="grid grid-cols-4 gap-2 max-w-[330px] mx-auto mb-4">
-                  <div class="surface-card rounded-xl py-3 px-1">
-                    <div id="cd-days" class="font-instrument text-[26px] tabular-nums" style="color: var(--text-primary);">0</div>
-                    <div class="text-[11px] tracking-widest uppercase mt-0.5" style="color: var(--text-muted);">DAYS</div>
+                <div class="grid grid-cols-4 gap-2 max-w-[360px] mx-auto mb-4">
+                  <div class="surface-card rounded-xl py-3.5 px-1">
+                    <div id="cd-days" class="font-instrument text-[31px] tabular-nums leading-tight" style="color: var(--text-primary);">0</div>
+                    <div class="text-[12px] tracking-widest uppercase mt-1" style="color: var(--text-secondary);">DAYS</div>
                   </div>
-                  <div class="surface-card rounded-xl py-3 px-1">
-                    <div id="cd-hours" class="font-instrument text-[26px] tabular-nums" style="color: var(--text-primary);">00</div>
-                    <div class="text-[11px] tracking-widest uppercase mt-0.5" style="color: var(--text-muted);">HOUR</div>
+                  <div class="surface-card rounded-xl py-3.5 px-1">
+                    <div id="cd-hours" class="font-instrument text-[31px] tabular-nums leading-tight" style="color: var(--text-primary);">00</div>
+                    <div class="text-[12px] tracking-widest uppercase mt-1" style="color: var(--text-secondary);">HOUR</div>
                   </div>
-                  <div class="surface-card rounded-xl py-3 px-1">
-                    <div id="cd-mins" class="font-instrument text-[26px] tabular-nums" style="color: var(--text-primary);">00</div>
-                    <div class="text-[11px] tracking-widest uppercase mt-0.5" style="color: var(--text-muted);">MIN</div>
+                  <div class="surface-card rounded-xl py-3.5 px-1">
+                    <div id="cd-mins" class="font-instrument text-[31px] tabular-nums leading-tight" style="color: var(--text-primary);">00</div>
+                    <div class="text-[12px] tracking-widest uppercase mt-1" style="color: var(--text-secondary);">MIN</div>
                   </div>
-                  <div class="surface-card rounded-xl py-3 px-1">
-                    <div id="cd-secs" class="font-instrument text-[26px] tabular-nums" style="color: var(--text-primary);">00</div>
-                    <div class="text-[11px] tracking-widest uppercase mt-0.5" style="color: var(--text-muted);">SEC</div>
+                  <div class="surface-card rounded-xl py-3.5 px-1">
+                    <div id="cd-secs" class="font-instrument text-[31px] tabular-nums leading-tight" style="color: var(--text-primary);">00</div>
+                    <div class="text-[12px] tracking-widest uppercase mt-1" style="color: var(--text-secondary);">SEC</div>
                   </div>
                 </div>
-                <p id="cd-status-line" class="text-[15px]" style="color: var(--text-secondary);"></p>
+                <p id="cd-status-line" class="text-[16.5px]" style="color: var(--text-secondary);"></p>
               </div>
             </section>
 
@@ -2235,8 +2235,8 @@
             <!-- 4. 웨딩 영상 (자동재생 · 음소거 · 반복 재생 인라인 영상) -->
             <section id="section-video" class="px-6 py-14 border-t hairline-divider">
               <div class="reveal-on-scroll text-center mb-7" data-reveal-key="noir-video-head">
-                <p class="font-havana text-[36px] leading-none mb-1.5" style="color: var(--text-primary);">${escapeHtml(videoCfg.title || 'Our Wedding Film')}</p>
-                <p class="text-[14px]" style="color: var(--text-muted);">${escapeHtml(videoCfg.caption || '함께한 계절의 기록')}</p>
+                <p class="font-havana text-[40px] leading-none mb-1.5" style="color: var(--text-primary);">${escapeHtml(videoCfg.title || 'Our Wedding Film')}</p>
+                <p class="text-[15.5px]" style="color: var(--text-secondary);">${escapeHtml(videoCfg.caption || '함께한 계절의 기록')}</p>
               </div>
 
               <div class="reveal-scale relative rounded-xl overflow-hidden border hairline-divider bg-black shadow-2xl" data-reveal-key="noir-video-player">
@@ -2255,7 +2255,7 @@
                   <button
                     type="button"
                     id="noir-video-mute-btn"
-                    class="absolute bottom-3 right-3 z-20 min-w-[44px] min-h-[44px] px-3 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[13px] text-[#f2efe6] inline-flex items-center gap-1.5"
+                    class="absolute bottom-3 right-3 z-20 min-w-[44px] min-h-[44px] px-3 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[13.5px] text-[#f2efe6] inline-flex items-center gap-1.5"
                     aria-label="영상 음소거 전환"
                   >
                     <i data-lucide="${noirReelPlaying ? 'volume-x' : 'volume-2'}" class="w-4 h-4"></i>
@@ -2272,11 +2272,11 @@
                       class="w-full h-full object-cover ${noirReelPlaying ? 'ken-burns-active' : ''}"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none"></div>
-                    <div class="absolute top-3 left-3.5 text-[12.5px] font-instrument italic tracking-wider text-[#f2efe6]/85">
+                    <div class="absolute top-3 left-3.5 text-[14px] font-instrument italic tracking-wider text-[#f2efe6]/85">
                       ${escapeHtml(state.groom.englishName || state.groom.name)} &amp; ${escapeHtml(state.bride.englishName || state.bride.name)}
                     </div>
                     <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span id="noir-reel-caption" class="text-[13.5px] text-[#f2efe6]/90 truncate">${escapeHtml(activeReelItem.caption || '')}</span>
+                      <span id="noir-reel-caption" class="text-[15px] text-[#f2efe6]/90 truncate">${escapeHtml(activeReelItem.caption || '')}</span>
                       <button
                         type="button"
                         id="noir-reel-toggle-btn"
@@ -2298,13 +2298,13 @@
             <!-- 5. SNAP SHOTS 갤러리 (OUR MOMENTS / Snap shots · 6개 테마 2열 폴라로이드 앨범) -->
             <section id="section-gallery" class="px-4 sm:px-6 py-14 border-t hairline-divider">
               <div class="reveal-on-scroll text-center mb-9" data-reveal-key="noir-snap-head">
-                <p class="font-instrument text-[13px] tracking-[0.28em] uppercase mb-1" style="color: var(--text-muted);">
+                <p class="font-instrument text-[14.5px] tracking-[0.28em] uppercase mb-1" style="color: var(--text-muted);">
                   OUR MOMENTS
                 </p>
-                <p class="font-havana text-[54px] sm:text-[60px] leading-[1.05]" style="color: var(--text-primary);">
+                <p class="font-havana text-[58px] sm:text-[64px] leading-[1.05]" style="color: var(--text-primary);">
                   Snap shots
                 </p>
-                <p class="text-[14px] mt-1.5" style="color: var(--text-muted);">
+                <p class="text-[15.5px] mt-1.5" style="color: var(--text-secondary);">
                   사진을 누르면 더 많은 사진을 볼 수 있어요
                 </p>
               </div>
@@ -2335,8 +2335,8 @@
                       <div class="aspect-[3/4] w-full overflow-hidden bg-[#eae6dc]">
                         ${renderPhoto(coverItem.url, coverItem.caption || t.id, 'border-0 outline-none block')}
                       </div>
-                      <div class="h-[46px] sm:h-[50px] flex items-center justify-center pt-1">
-                        <span class="font-marker-hand text-[21px] sm:text-[23px] font-bold tracking-[0.03em] leading-none text-[#302d28]">
+                      <div class="h-[48px] sm:h-[52px] flex items-center justify-center pt-1">
+                        <span class="font-marker-hand text-[23px] sm:text-[25px] font-bold tracking-[0.03em] leading-none text-[#302d28]">
                           ${escapeHtml(t.id)}
                         </span>
                       </div>
@@ -2347,11 +2347,11 @@
             </section>
 
             <!-- 6. 오시는 길 (인터랙티브 지도 + 카카오맵/네이버지도/티맵 + 날씨 예보 위젯) -->
-            <section id="section-location" class="px-6 py-14 border-t hairline-divider">
+            <section id="section-location" class="px-5 sm:px-6 py-14 border-t hairline-divider">
               <div class="reveal-on-scroll text-center mb-8" data-reveal-key="noir-loc-head">
-                <p class="font-havana text-[40px] leading-none mb-2" style="color: var(--text-primary);">Location</p>
-                <h2 class="text-[21px] font-medium mb-1.5" style="color: var(--text-primary);">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</h2>
-                <p class="text-[14.5px]" style="color: var(--text-muted);">${escapeHtml(state.ceremony.address)}</p>
+                <p class="font-havana text-[44px] leading-none mb-2" style="color: var(--text-primary);">Location</p>
+                <h2 class="text-[23px] font-medium mb-1.5" style="color: var(--text-primary);">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</h2>
+                <p class="text-[16px]" style="color: var(--text-secondary);">${escapeHtml(state.ceremony.address)}</p>
               </div>
 
               <!-- Interactive Map Viewport & Address Actions (Same as Classic/Poster) -->
@@ -2376,7 +2376,7 @@
                   <button
                     type="button"
                     id="copy-address-btn"
-                    class="btn-outline w-full min-h-[44px] rounded-xl text-[14px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    class="btn-outline w-full min-h-[46px] rounded-xl text-[15.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <i data-lucide="copy" class="w-4 h-4" style="color: var(--accent);"></i>
                     <span>예식장 주소 복사하기</span>
@@ -2388,7 +2388,7 @@
                       href="${kakaoMapUrl}"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                      class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                     >
                       <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
                       <span>카카오맵</span>
@@ -2397,7 +2397,7 @@
                       href="${naverMapUrl}"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                      class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                     >
                       <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
                       <span>네이버지도</span>
@@ -2410,7 +2410,7 @@
                         href="${tmapApiUrl}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                        class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                       >
                         <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
                         <span>티맵</span>
@@ -2420,7 +2420,7 @@
                       <button
                         type="button"
                         id="tmap-nav-btn"
-                        class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                        class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                       >
                         <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
                         <span>티맵</span>
@@ -2441,17 +2441,17 @@
                     <i data-lucide="${escapeHtml(weatherInfo.icon)}" class="w-5 h-5" style="color: var(--accent);"></i>
                   </div>
                   <div class="min-w-0">
-                    <p class="text-[12.5px] tracking-wide" style="color: var(--text-muted);">
+                    <p class="text-[13.5px] tracking-wide" style="color: var(--text-muted);">
                       ${weatherInfo.isLive ? 'Open-Meteo 실시간 예식일 예보' : `${weatherInfo.month}월 평균 기후 안내 (D-16부터 실시간 예보)`}
                     </p>
-                    <p class="text-[15px] font-medium truncate mt-0.5" style="color: var(--text-primary);">
+                    <p class="text-[16.5px] font-medium truncate mt-0.5" style="color: var(--text-primary);">
                       ${escapeHtml(weatherInfo.label)}
                     </p>
                   </div>
                 </div>
                 <div class="text-right shrink-0 tabular-nums">
-                  <p class="text-[15.5px] font-semibold" style="color: var(--text-primary);">${weatherInfo.tempMax}° / ${weatherInfo.tempMin}°</p>
-                  <p class="text-[12.5px]" style="color: var(--text-muted);">강수 ${weatherInfo.rainProb}%</p>
+                  <p class="text-[17px] font-semibold" style="color: var(--text-primary);">${weatherInfo.tempMax}° / ${weatherInfo.tempMin}°</p>
+                  <p class="text-[13.5px]" style="color: var(--text-muted);">강수 ${weatherInfo.rainProb}%</p>
                 </div>
               </div>
               `
@@ -2459,28 +2459,28 @@
               }
 
               <!-- Transit Info -->
-              <div class="divide-y hairline-divider text-[15px]">
+              <div class="divide-y hairline-divider text-[16.5px]">
                 <div class="py-4">
-                  <p class="text-[15px] font-medium mb-1.5" style="color: var(--text-primary);">지하철 안내</p>
-                  <p class="text-[15px] leading-relaxed" style="color: var(--text-muted);">${nl2br(state.transit.subway)}</p>
+                  <p class="text-[17.5px] font-medium mb-1.5" style="color: var(--text-primary);">지하철 안내</p>
+                  <p class="text-[16.5px] leading-relaxed" style="color: var(--text-secondary);">${nl2br(state.transit.subway)}</p>
                 </div>
                 <div class="py-4">
-                  <p class="text-[15px] font-medium mb-1.5" style="color: var(--text-primary);">버스 안내</p>
-                  <p class="text-[15px] leading-relaxed" style="color: var(--text-muted);">${nl2br(state.transit.bus)}</p>
+                  <p class="text-[17.5px] font-medium mb-1.5" style="color: var(--text-primary);">버스 안내</p>
+                  <p class="text-[16.5px] leading-relaxed" style="color: var(--text-secondary);">${nl2br(state.transit.bus)}</p>
                 </div>
                 <div class="py-4">
-                  <p class="text-[15px] font-medium mb-1.5" style="color: var(--text-primary);">주차 안내</p>
-                  <p class="text-[15px] leading-relaxed" style="color: var(--text-muted);">${nl2br(state.transit.parking)}</p>
+                  <p class="text-[17.5px] font-medium mb-1.5" style="color: var(--text-primary);">주차 안내</p>
+                  <p class="text-[16.5px] leading-relaxed" style="color: var(--text-secondary);">${nl2br(state.transit.parking)}</p>
                 </div>
               </div>
             </section>
 
             <!-- 7. 마음 전하실 곳 (신랑측 / 신부측 아코디언: 연락처 전화·문자 + 계좌 하이픈 제거 복사) -->
-            <section id="section-accounts" class="px-6 py-14 border-t hairline-divider">
+            <section id="section-accounts" class="px-5 sm:px-6 py-14 border-t hairline-divider">
               <div class="reveal-on-scroll text-center mb-8" data-reveal-key="noir-accounts-head">
-                <p class="font-havana text-[40px] leading-none mb-2" style="color: var(--text-primary);">Heartfelt Gift</p>
-                <h2 class="text-[21px] font-medium mb-1.5" style="color: var(--text-primary);">마음 전하실 곳</h2>
-                <p class="text-[14.5px] leading-relaxed" style="color: var(--text-muted);">
+                <p class="font-havana text-[44px] leading-none mb-2" style="color: var(--text-primary);">Heartfelt Gift</p>
+                <h2 class="text-[24px] font-medium mb-1.5" style="color: var(--text-primary);">마음 전하실 곳</h2>
+                <p class="text-[16px] leading-relaxed" style="color: var(--text-secondary);">
                   연락처 확인 및 축의금 계좌번호 복사가 가능합니다.
                 </p>
               </div>
@@ -2495,7 +2495,7 @@
                   <div class="accordion-item surface-card rounded-xl overflow-hidden ${openAccordions[grp.side] ? 'is-open' : ''}" data-side="${grp.side}">
                     <button
                       type="button"
-                      class="accordion-toggle w-full min-h-[56px] px-5 flex items-center justify-between text-left font-medium text-[16.5px]"
+                      class="accordion-toggle w-full min-h-[58px] px-5 flex items-center justify-between text-left font-medium text-[18px]"
                       style="color: var(--text-primary);"
                       data-side="${grp.side}"
                       aria-expanded="${openAccordions[grp.side] ? 'true' : 'false'}"
@@ -2508,13 +2508,13 @@
                         <div class="px-5 pb-5 border-t hairline-divider space-y-4 pt-4">
                           <!-- Contacts with Phone & SMS Icons -->
                           <div class="space-y-2">
-                            <p class="text-[13px] uppercase tracking-wider font-medium" style="color: var(--text-muted);">연락하기</p>
+                            <p class="text-[14px] uppercase tracking-wider font-medium" style="color: var(--text-muted);">연락하기</p>
                             ${grp.contacts
                               .map(
                                 (c) => `
                               <div class="flex items-center justify-between gap-2 py-1.5">
-                                <div class="text-[16px]">
-                                  <span class="text-[14px] mr-1.5" style="color: var(--text-muted);">${escapeHtml(c.role)}</span>
+                                <div class="text-[17.5px]">
+                                  <span class="text-[15.5px] mr-1.5" style="color: var(--text-muted);">${escapeHtml(c.role)}</span>
                                   <span class="font-medium" style="color: var(--text-primary);">${escapeHtml(c.name)}</span>
                                 </div>
                                 ${
@@ -2539,26 +2539,26 @@
 
                           <!-- Accounts with Digit-Only Copy -->
                           <div class="pt-3 border-t hairline-divider space-y-2.5">
-                            <p class="text-[13px] uppercase tracking-wider font-medium" style="color: var(--text-muted);">계좌번호</p>
+                            <p class="text-[14px] uppercase tracking-wider font-medium" style="color: var(--text-muted);">계좌번호</p>
                             ${
                               grp.accounts.length === 0
-                                ? `<p class="text-sm py-2" style="color: var(--text-muted);">등록된 계좌가 없습니다.</p>`
+                                ? `<p class="text-[15.5px] py-2" style="color: var(--text-muted);">등록된 계좌가 없습니다.</p>`
                                 : grp.accounts
                                     .map((acc) => {
                                       const digitsOnly = String(acc.number || '').replace(/[^0-9]/g, '');
                                       return `
                                 <div class="py-2 flex items-center justify-between gap-3">
                                   <div class="min-w-0">
-                                    <div class="text-[14px]" style="color: var(--text-muted);">
+                                    <div class="text-[15.5px]" style="color: var(--text-muted);">
                                       <span>${escapeHtml(acc.role)}</span> · <span>${escapeHtml(acc.holder)}</span>
                                     </div>
-                                    <div class="text-[16px] font-medium tabular-nums truncate mt-0.5" style="color: var(--text-primary);">
+                                    <div class="text-[17.5px] font-medium tabular-nums truncate mt-0.5" style="color: var(--text-primary);">
                                       ${escapeHtml(acc.bank)} ${escapeHtml(acc.number)}
                                     </div>
                                   </div>
                                   <button
                                     type="button"
-                                    class="copy-account-btn btn-outline shrink-0 min-h-[42px] px-3.5 rounded-lg text-[13.5px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+                                    class="copy-account-btn btn-outline shrink-0 min-h-[42px] px-3.5 rounded-lg text-[14.5px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
                                     data-copy="${escapeHtml(digitsOnly || acc.number)}"
                                   >
                                     <i data-lucide="copy" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
@@ -2585,16 +2585,16 @@
                 ? `
             <!-- 8. 방명록 (찢어진 종이 질감 카드 + 가로 스와이프 + 모든 방문자 실시간 공유) -->
             <section id="section-guestbook" class="py-14 border-t hairline-divider">
-              <div class="px-6 text-center mb-7">
-                <p class="font-havana text-[40px] leading-none mb-2" style="color: var(--text-primary);">Guestbook</p>
-                <h2 class="text-[21px] font-medium mb-1.5" style="color: var(--text-primary);">${escapeHtml(state.guestbook.title || '축하의 한마디')}</h2>
-                <p class="text-[14.5px]" style="color: var(--text-muted);">
+              <div class="px-5 sm:px-6 text-center mb-7">
+                <p class="font-havana text-[44px] leading-none mb-2" style="color: var(--text-primary);">Guestbook</p>
+                <h2 class="text-[24px] font-medium mb-1.5" style="color: var(--text-primary);">${escapeHtml(state.guestbook.title || '축하의 한마디')}</h2>
+                <p class="text-[16px]" style="color: var(--text-secondary);">
                   모든 방문자가 실시간으로 함께 보는 축하 메모장
                 </p>
               </div>
 
               <!-- Name + Message Form -->
-              <form id="guestbook-form" class="mx-6 surface-card rounded-xl p-4 mb-8 space-y-3" data-gb-mode="noir">
+              <form id="guestbook-form" class="mx-5 sm:mx-6 surface-card rounded-xl p-4 mb-8 space-y-3" data-gb-mode="noir">
                 <div class="grid grid-cols-2 gap-2.5">
                   <input
                     type="text"
@@ -2602,7 +2602,7 @@
                     maxlength="20"
                     required
                     placeholder="성함"
-                    class="w-full min-h-[46px] px-3.5 py-2 text-[15.5px] rounded-lg border hairline-divider focus:outline-none"
+                    class="w-full min-h-[46px] px-3.5 py-2 text-[16.5px] rounded-lg border hairline-divider focus:outline-none"
                     style="background-color: var(--bg-canvas); color: var(--text-primary);"
                   />
                   <input
@@ -2610,7 +2610,7 @@
                     id="gb-pin-input"
                     maxlength="12"
                     placeholder="비밀번호 (선택)"
-                    class="w-full min-h-[46px] px-3.5 py-2 text-[15.5px] rounded-lg border hairline-divider focus:outline-none"
+                    class="w-full min-h-[46px] px-3.5 py-2 text-[16.5px] rounded-lg border hairline-divider focus:outline-none"
                     style="background-color: var(--bg-canvas); color: var(--text-primary);"
                   />
                 </div>
@@ -2620,12 +2620,12 @@
                   maxlength="300"
                   required
                   placeholder="신랑·신부에게 따뜻한 축하 메시지를 남겨주세요."
-                  class="w-full px-3.5 py-2.5 text-[15.5px] rounded-lg border hairline-divider leading-relaxed focus:outline-none"
+                  class="w-full px-3.5 py-2.5 text-[16.5px] rounded-lg border hairline-divider leading-relaxed focus:outline-none"
                   style="background-color: var(--bg-canvas); color: var(--text-primary);"
                 ></textarea>
                 <button
                   type="submit"
-                  class="w-full min-h-[46px] rounded-lg text-[15.5px] font-medium flex items-center justify-center gap-1.5 transition-transform active:scale-[0.985]"
+                  class="w-full min-h-[48px] rounded-lg text-[16.5px] font-medium flex items-center justify-center gap-1.5 transition-transform active:scale-[0.985]"
                   style="background-color: var(--text-primary); color: var(--bg-canvas);"
                 >
                   <i data-lucide="pen-line" class="w-4 h-4"></i>
@@ -2641,26 +2641,26 @@
                 >
                   ${
                     gbEntries.length === 0
-                      ? `<div class="w-full text-center text-[15px] py-8" style="color: var(--text-muted);">첫 번째 축하 종이를 남겨주세요.</div>`
+                      ? `<div class="w-full text-center text-[16px] py-8" style="color: var(--text-muted);">첫 번째 축하 종이를 남겨주세요.</div>`
                       : gbEntries
                           .map((entry) => {
                             const isDeleting = deletingGuestbookId === entry.id;
                             return `
-                        <article class="noir-torn-card-wrap snap-center shrink-0 w-[264px] sm:w-[280px] flex flex-col">
+                        <article class="noir-torn-card-wrap snap-center shrink-0 w-[268px] sm:w-[284px] flex flex-col">
                           ${renderTornEdgeSvg('top')}
                           <div class="noir-ruled-paper px-5 py-4 flex-1 flex flex-col justify-between min-h-[168px]">
-                            <p class="font-hand-kr text-[21px] leading-[28px] break-keep text-[#1f1d1a]">
+                            <p class="font-hand-kr text-[23px] leading-[30px] break-keep text-[#1f1d1a]">
                               ${nl2br(entry.message)}
                             </p>
                             <div>
-                              <div class="pt-4 mt-2 flex items-baseline justify-between gap-2 text-[14px] text-[#645f55]">
+                              <div class="pt-4 mt-2 flex items-baseline justify-between gap-2 text-[16px] text-[#645f55]">
                                 <span class="font-semibold text-[#181714]">From. ${escapeHtml(entry.author)}</span>
                                 <div class="flex items-center gap-2 shrink-0">
-                                  <span class="tabular-nums text-xs">${escapeHtml(entry.date)}</span>
+                                  <span class="tabular-nums text-[13px]">${escapeHtml(entry.date)}</span>
                                   <button
                                     type="button"
                                     data-gb-del-toggle="${escapeHtml(entry.id)}"
-                                    class="gb-del-toggle-btn text-[11px] text-[#7c7568] hover:text-[#181714] underline underline-offset-2"
+                                    class="gb-del-toggle-btn text-[13px] text-[#645f55] hover:text-[#181714] underline underline-offset-2"
                                   >${isDeleting ? '닫기' : '삭제'}</button>
                                 </div>
                               </div>
@@ -2696,7 +2696,7 @@
                 ${
                   gbEntries.length > 1
                     ? `
-                  <div class="px-6 mt-1 flex items-center justify-between text-[13.5px]" style="color: var(--text-muted);">
+                  <div class="px-6 mt-1 flex items-center justify-between text-[15px]" style="color: var(--text-muted);">
                     <span>옆으로 스와이프하여 모든 카드 보기 (${gbEntries.length})</span>
                     <div class="flex items-center gap-1.5">
                       <button type="button" id="noir-gb-prev" class="btn-outline w-10 h-10 rounded-lg flex items-center justify-center" aria-label="이전 방명록">
@@ -2719,15 +2719,15 @@
             <!-- 9. FOOTER ("Thank you" + 카카오톡 리치카드 공유 + 링크 복사) -->
             <footer class="px-6 pt-12 pb-14 border-t hairline-divider text-center space-y-6">
               <div>
-                <p class="font-havana text-[48px] leading-none mb-2" style="color: var(--text-primary);">Thank you</p>
-                <p class="text-[14.5px]" style="color: var(--text-muted);">소중한 시간 내어 축복해 주셔서 감사합니다</p>
+                <p class="font-havana text-[52px] leading-none mb-2" style="color: var(--text-primary);">Thank you</p>
+                <p class="text-[16px]" style="color: var(--text-secondary);">소중한 시간 내어 축복해 주셔서 감사합니다</p>
               </div>
 
               <div class="flex flex-col gap-2.5 max-w-[340px] mx-auto">
                 <button
                   type="button"
                   id="kakao-share-btn"
-                  class="w-full min-h-[50px] px-5 rounded-xl text-[15px] font-semibold flex items-center justify-between shadow-sm transition-transform active:scale-[0.985]"
+                  class="w-full min-h-[50px] px-5 rounded-xl text-[16px] font-semibold flex items-center justify-between shadow-sm transition-transform active:scale-[0.985]"
                   style="background-color: #FEE500; color: #191919;"
                 >
                   <span>카카오톡으로 청첩장 공유하기</span>
@@ -2738,17 +2738,17 @@
                 <button
                   type="button"
                   id="share-link-btn"
-                  class="btn-outline w-full min-h-[48px] px-5 rounded-xl text-[15px] font-medium flex items-center justify-between"
+                  class="btn-outline w-full min-h-[48px] px-5 rounded-xl text-[16px] font-medium flex items-center justify-between"
                 >
                   <span>청첩장 링크 복사하기</span>
                   <i data-lucide="link-2" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
                 </button>
               </div>
 
-              <p class="font-instrument text-[13px] tracking-[0.22em] uppercase pt-2" style="color: var(--text-muted);">
+              <p class="font-instrument text-[14.5px] tracking-[0.22em] uppercase pt-2" style="color: var(--text-muted);">
                 ${escapeHtml(state.groom.englishName || state.groom.name)} &amp; ${escapeHtml(state.bride.englishName || state.bride.name)}
               </p>
-              <p class="text-xs opacity-75" style="color: var(--text-muted);">
+              <p class="text-[13px] opacity-80" style="color: var(--text-muted);">
                 이 청첩장은 AI로 제작되었습니다
               </p>
             </footer>
@@ -2860,43 +2860,42 @@
                   <!-- Crisp Poster Footer Typography Strip -->
                   <div
                     id="cover-title-trigger"
-                    class="hero-anim-3 select-none ${IS_SETTINGS_LOCKED ? '' : 'cursor-pointer '}px-7 py-9 text-center"
-                    title="웨딩 커버"
+                    class="hero-anim-3 select-none ${IS_SETTINGS_LOCKED ? '' : 'cursor-pointer '}px-6 py-9 text-center"
                   >
-                    <p class="text-[13.5px] tracking-[0.2em] uppercase mb-2.5 font-display-face" style="color: var(--text-muted);">
+                    <p class="text-[15px] tracking-[0.2em] uppercase mb-2.5 font-display-face" style="color: var(--text-muted);">
                       ${escapeHtml(state.groom.englishName || state.groom.name)} &amp; ${escapeHtml(state.bride.englishName || state.bride.name)}
                     </p>
-                    <h1 class="text-[26px] sm:text-[28px] font-semibold tracking-tight leading-snug mb-4" style="text-wrap: balance;">
+                    <h1 class="text-[30px] sm:text-[32px] font-semibold tracking-tight leading-snug mb-4" style="text-wrap: balance;">
                       <span>${escapeHtml(state.groom.name)}</span>
-                      <span class="mx-2 font-normal text-xl" style="color: var(--text-muted);">♥</span>
+                      <span class="mx-2 font-normal text-2xl" style="color: var(--text-muted);">♥</span>
                       <span>${escapeHtml(state.bride.name)}</span>
-                      <span class="block text-[16px] font-normal mt-1.5" style="color: var(--text-secondary);">결혼합니다</span>
+                      <span class="block text-[18px] font-normal mt-1.5" style="color: var(--text-secondary);">결혼합니다</span>
                     </h1>
-                    <div class="pt-4 border-t hairline-divider space-y-1.5 text-[15.5px]" style="color: var(--text-secondary);">
+                    <div class="pt-4 border-t hairline-divider space-y-1.5 text-[17.5px]" style="color: var(--text-secondary);">
                       <p class="tabular-nums font-medium">${dtInfo.full}</p>
-                      <p style="color: var(--text-muted);">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</p>
-                      ${state.copy.coverTitle ? `<p class="pt-2 text-[14px] italic" style="color: var(--text-muted);">${escapeHtml(state.copy.coverTitle)}</p>` : ''}
+                      <p style="color: var(--text-secondary);">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</p>
+                      ${state.copy.coverTitle ? `<p class="pt-2 text-[15.5px] italic" style="color: var(--text-muted);">${escapeHtml(state.copy.coverTitle)}</p>` : ''}
                     </div>
                   </div>
                 </section>
                     `
                     : `
                 <!-- 1. CLASSIC ARCH COVER HERO SECTION -->
-                <section id="hero-cover-section" class="relative px-6 pt-12 pb-14 text-center">
+                <section id="hero-cover-section" class="relative px-5 sm:px-6 pt-12 pb-14 text-center">
                   <div
                     id="cover-title-trigger"
                     class="hero-anim-1 select-none ${IS_SETTINGS_LOCKED ? '' : 'cursor-pointer '}pb-7"
                     title="웨딩 커버"
                   >
-                    <p class="font-display-face text-[13px] tracking-[0.28em] uppercase mb-3" style="color: var(--accent);">
+                    <p class="font-display-face text-[14.5px] tracking-[0.28em] uppercase mb-3" style="color: var(--accent);">
                       ${escapeHtml(state.copy.coverSubtitle || 'OUR WEDDING DAY')}
                     </p>
-                    <h1 class="text-[28px] sm:text-[30px] font-medium tracking-tight leading-snug mb-3" style="text-wrap: balance;">
+                    <h1 class="text-[32px] sm:text-[34px] font-medium tracking-tight leading-snug mb-3" style="text-wrap: balance;">
                       <span>${escapeHtml(state.groom.name)}</span>
-                      <span class="font-display-face italic font-normal mx-2.5 text-[26px]" style="color: var(--accent);">&amp;</span>
+                      <span class="font-display-face italic font-normal mx-2.5 text-[28px]" style="color: var(--accent);">&amp;</span>
                       <span>${escapeHtml(state.bride.name)}</span>
                     </h1>
-                    <p class="text-[14px] tracking-wide tabular-nums" style="color: var(--text-muted);">
+                    <p class="text-[16.5px] tracking-wide tabular-nums" style="color: var(--text-secondary);">
                       ${dtInfo.numericDate} <span aria-hidden="true" class="mx-1.5">·</span> ${dtInfo.dayName} <span aria-hidden="true" class="mx-1.5">·</span> ${dtInfo.timeKor}
                     </p>
                   </div>
@@ -2913,19 +2912,19 @@
                       class="hero-intro-handwriting absolute inset-x-0 top-[34%] z-30 px-6 text-center pointer-events-none"
                       aria-hidden="true"
                     >
-                      <span class="hero-handwriting-text font-hand-kr text-[28px] sm:text-[32px] tracking-wide leading-snug">
+                      <span class="hero-handwriting-text font-hand-kr text-[30px] sm:text-[34px] tracking-wide leading-snug">
                         ${escapeHtml(introHandwritingText)}
                       </span>
                     </div>
 
                     <div class="hero-script-headline absolute inset-x-0 bottom-5 z-30 px-6 text-white text-center pointer-events-none">
-                      <p class="text-[14.5px] tracking-wide opacity-95 font-light">${escapeHtml(state.copy.coverTitle)}</p>
+                      <p class="text-[16px] tracking-wide opacity-95 font-light">${escapeHtml(state.copy.coverTitle)}</p>
                     </div>
                   </div>
 
                   <div class="hero-anim-3 mt-8 space-y-1">
-                    <p class="text-[16px] font-medium">${escapeHtml(state.ceremony.venueName)}</p>
-                    <p class="text-[14px]" style="color: var(--text-muted);">${escapeHtml(state.ceremony.hallName)}</p>
+                    <p class="text-[18.5px] font-medium">${escapeHtml(state.ceremony.venueName)}</p>
+                    <p class="text-[16px]" style="color: var(--text-secondary);">${escapeHtml(state.ceremony.hallName)}</p>
                   </div>
                 </section>
                     `
@@ -2934,39 +2933,39 @@
                 <div class="mx-8 border-t hairline-divider"></div>
 
                 <!-- 2. GREETING & PARENTS SECTION -->
-                <section id="section-greeting" class="px-5 sm:px-7 py-16 text-center">
+                <section id="section-greeting" class="px-5 sm:px-6 py-16 text-center">
                   <div class="reveal-on-scroll" data-reveal-key="greeting-head">
                     ${
                       isPosterDesign
-                        ? `<p class="font-display-face text-[13px] tracking-[0.26em] uppercase mb-2.5 tabular-nums" style="color: var(--text-muted);">01 · INVITATION</p>`
+                        ? `<p class="font-display-face text-[14.5px] tracking-[0.26em] uppercase mb-2.5 tabular-nums" style="color: var(--text-muted);">01 · INVITATION</p>`
                         : `
                     <svg class="w-7 h-7 mx-auto mb-5 opacity-70" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
                       <path d="M12 22c0-6-4-9-8-10 2-4 6-6 8-10 2 4 6 6 8 10-4 1-8 4-8 10z"/>
                     </svg>
-                    <p class="font-display-face text-[13px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Invitation</p>
+                    <p class="font-display-face text-[14.5px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Invitation</p>
                         `
                     }
-                    <h2 class="text-[23px] sm:text-[24px] font-medium mb-8" style="text-wrap: balance;">${escapeHtml(state.copy.greetingTitle)}</h2>
+                    <h2 class="text-[26px] sm:text-[27px] font-medium mb-8" style="text-wrap: balance;">${escapeHtml(state.copy.greetingTitle)}</h2>
                   </div>
 
-                  <p class="reveal-on-scroll reveal-delay-1 text-[17px] leading-[2.05] break-keep mb-12" data-reveal-key="greeting-body" style="color: var(--text-primary); opacity: 0.92;">
+                  <p class="reveal-on-scroll reveal-delay-1 text-[18.5px] sm:text-[19px] leading-[2.0] break-keep mb-12" data-reveal-key="greeting-body" style="color: var(--text-primary);">
                     ${nl2br(state.copy.greetingBody)}
                   </p>
 
                   <!-- Parents Family Block -->
-                  <div class="reveal-scale reveal-delay-2 surface-subtle rounded-2xl px-4 sm:px-5 py-7 mb-7 space-y-3.5 text-[17px]" data-reveal-key="greeting-parents">
+                  <div class="reveal-scale reveal-delay-2 surface-subtle rounded-2xl px-4 sm:px-5 py-7 mb-7 space-y-3.5 text-[18.5px] sm:text-[19px]" data-reveal-key="greeting-parents">
                     <div class="flex items-center justify-center gap-1.5 flex-wrap">
                       <span class="font-medium">${escapeHtml(state.groom.father)}</span>
                       <span style="color: var(--text-muted);">·</span>
                       <span class="font-medium">${escapeHtml(state.groom.mother)}</span>
-                      <span class="text-[15px] ml-1" style="color: var(--text-secondary);">의 ${escapeHtml(state.groom.relation)}</span>
+                      <span class="text-[16.5px] ml-1" style="color: var(--text-secondary);">의 ${escapeHtml(state.groom.relation)}</span>
                       <span class="font-semibold ml-1">${escapeHtml(state.groom.name)}</span>
                     </div>
                     <div class="flex items-center justify-center gap-1.5 flex-wrap">
                       <span class="font-medium">${escapeHtml(state.bride.father)}</span>
                       <span style="color: var(--text-muted);">·</span>
                       <span class="font-medium">${escapeHtml(state.bride.mother)}</span>
-                      <span class="text-[15px] ml-1" style="color: var(--text-secondary);">의 ${escapeHtml(state.bride.relation)}</span>
+                      <span class="text-[16.5px] ml-1" style="color: var(--text-secondary);">의 ${escapeHtml(state.bride.relation)}</span>
                       <span class="font-semibold ml-1">${escapeHtml(state.bride.name)}</span>
                     </div>
                   </div>
@@ -2975,7 +2974,7 @@
                     <button
                       type="button"
                       id="open-contact-btn"
-                      class="btn-outline inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-xl text-[15px] font-medium whitespace-nowrap"
+                      class="btn-outline inline-flex items-center justify-center gap-2 px-6 min-h-[50px] rounded-xl text-[16.5px] font-medium whitespace-nowrap"
                     >
                       <i data-lucide="phone" class="w-4 h-4" style="color: var(--accent);"></i>
                       <span>혼주 · 신랑 · 신부에게 연락하기</span>
@@ -2986,54 +2985,54 @@
                 <div class="mx-8 border-t hairline-divider"></div>
 
                 <!-- 3. CALENDAR & D-DAY COUNTDOWN -->
-                <section id="section-calendar" class="px-6 py-16 text-center">
+                <section id="section-calendar" class="px-5 py-16 text-center">
                   <div class="reveal-on-scroll" data-reveal-key="calendar-head">
-                    <p class="font-display-face text-[13px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">The Date</p>
-                    <h2 class="text-[clamp(14.5px,4.1vw,20px)] sm:text-[20px] font-medium mb-2 tracking-tight whitespace-nowrap">${dtInfo.full}</h2>
-                    <p class="text-[14px] mb-9" style="color: var(--text-muted);">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</p>
+                    <p class="font-display-face text-[15px] tracking-[0.26em] uppercase mb-2.5 font-medium" style="color: var(--accent);">The Date</p>
+                    <h2 class="text-[clamp(16px,4.55vw,22px)] sm:text-[22px] font-medium mb-2.5 tracking-tight whitespace-nowrap">${dtInfo.full}</h2>
+                    <p class="text-[16px] sm:text-[16.5px] mb-9" style="color: var(--text-secondary);">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</p>
                   </div>
 
                   <!-- Calendar Card -->
-                  <div class="reveal-scale reveal-delay-1 surface-card rounded-2xl px-5 py-7 mb-8" data-reveal-key="calendar-card">
+                  <div class="reveal-scale reveal-delay-1 surface-card rounded-2xl px-4 sm:px-5 py-7 mb-8" data-reveal-key="calendar-card">
                     ${buildCalendarHtml(state.ceremony.date)}
                   </div>
 
                   <!-- Live D-Day Strip -->
                   <div class="reveal-on-scroll reveal-delay-2 surface-subtle rounded-2xl px-4 py-6" data-reveal-key="calendar-dday">
-                    <div class="grid grid-cols-4 gap-2 max-w-[330px] mx-auto mb-4">
-                      <div class="surface-card rounded-xl py-3 px-1">
-                        <div id="cd-days" class="text-[23px] font-semibold tabular-nums">0</div>
-                        <div class="text-xs mt-0.5" style="color: var(--text-muted);">DAYS</div>
+                    <div class="grid grid-cols-4 gap-2 max-w-[360px] mx-auto mb-4">
+                      <div class="surface-card rounded-xl py-3.5 px-1">
+                        <div id="cd-days" class="text-[28px] sm:text-[30px] font-semibold tabular-nums leading-tight">0</div>
+                        <div class="text-[12.5px] tracking-wider mt-1" style="color: var(--text-secondary);">DAYS</div>
                       </div>
-                      <div class="surface-card rounded-xl py-3 px-1">
-                        <div id="cd-hours" class="text-[23px] font-semibold tabular-nums">00</div>
-                        <div class="text-xs mt-0.5" style="color: var(--text-muted);">HOUR</div>
+                      <div class="surface-card rounded-xl py-3.5 px-1">
+                        <div id="cd-hours" class="text-[28px] sm:text-[30px] font-semibold tabular-nums leading-tight">00</div>
+                        <div class="text-[12.5px] tracking-wider mt-1" style="color: var(--text-secondary);">HOUR</div>
                       </div>
-                      <div class="surface-card rounded-xl py-3 px-1">
-                        <div id="cd-mins" class="text-[23px] font-semibold tabular-nums">00</div>
-                        <div class="text-xs mt-0.5" style="color: var(--text-muted);">MIN</div>
+                      <div class="surface-card rounded-xl py-3.5 px-1">
+                        <div id="cd-mins" class="text-[28px] sm:text-[30px] font-semibold tabular-nums leading-tight">00</div>
+                        <div class="text-[12.5px] tracking-wider mt-1" style="color: var(--text-secondary);">MIN</div>
                       </div>
-                      <div class="surface-card rounded-xl py-3 px-1">
-                        <div id="cd-secs" class="text-[23px] font-semibold tabular-nums">00</div>
-                        <div class="text-xs mt-0.5" style="color: var(--text-muted);">SEC</div>
+                      <div class="surface-card rounded-xl py-3.5 px-1">
+                        <div id="cd-secs" class="text-[28px] sm:text-[30px] font-semibold tabular-nums leading-tight">00</div>
+                        <div class="text-[12.5px] tracking-wider mt-1" style="color: var(--text-secondary);">SEC</div>
                       </div>
                     </div>
-                    <p id="cd-status-line" class="text-[15px]" style="color: var(--text-secondary);"></p>
+                    <p id="cd-status-line" class="text-[16.5px]" style="color: var(--text-secondary);"></p>
                   </div>
                 </section>
 
                 <div class="mx-8 border-t hairline-divider"></div>
 
                 <!-- 4. GALLERY SECTION -->
-                <section id="section-gallery" class="px-6 py-16">
+                <section id="section-gallery" class="px-5 sm:px-6 py-16">
                   <div class="reveal-on-scroll text-center mb-8" data-reveal-key="gallery-head">
-                    <p class="font-display-face text-[13px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Gallery</p>
-                    <h2 class="text-[23px] font-medium">우리의 순간들</h2>
+                    <p class="font-display-face text-[14.5px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Gallery</p>
+                    <h2 class="text-[26px] font-medium">우리의 순간들</h2>
                   </div>
 
                   ${
                     gallery.length === 0
-                      ? `<p class="text-center text-[15px] py-8" style="color: var(--text-muted);">등록된 갤러리 사진이 없습니다.</p>`
+                      ? `<p class="text-center text-[16.5px] py-8" style="color: var(--text-muted);">등록된 갤러리 사진이 없습니다.</p>`
                       : (() => {
                           const layout = buildAdaptiveGalleryLayout(gallery.length);
                           return `
@@ -3067,12 +3066,12 @@
                 <div class="mx-8 border-t hairline-divider"></div>
 
                 <!-- 5. LOCATION & TRANSIT SECTION -->
-                <section id="section-location" class="px-6 py-16">
+                <section id="section-location" class="px-5 sm:px-6 py-16">
                   <div class="reveal-on-scroll text-center mb-8" data-reveal-key="location-head">
-                    <p class="font-display-face text-[13px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Location</p>
-                    <h2 class="text-[23px] font-medium mb-2">오시는 길</h2>
-                    <p class="text-[17px] font-medium">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</p>
-                    <p class="text-[15.5px] mt-1" style="color: var(--text-secondary);">${escapeHtml(state.ceremony.address)}</p>
+                    <p class="font-display-face text-[14.5px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Location</p>
+                    <h2 class="text-[26px] font-medium mb-2">오시는 길</h2>
+                    <p class="text-[18.5px] font-medium">${escapeHtml(state.ceremony.venueName)} · ${escapeHtml(state.ceremony.hallName)}</p>
+                    <p class="text-[16.5px] mt-1" style="color: var(--text-secondary);">${escapeHtml(state.ceremony.address)}</p>
                   </div>
 
                   <!-- Naver Map Viewport & Address Actions -->
@@ -3097,7 +3096,7 @@
                       <button
                         type="button"
                         id="copy-address-btn"
-                        class="btn-outline w-full min-h-[46px] rounded-xl text-[14px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap"
+                        class="btn-outline w-full min-h-[46px] rounded-xl text-[15.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap"
                       >
                         <i data-lucide="copy" class="w-4 h-4" style="color: var(--accent);"></i>
                         <span>예식장 주소 복사하기</span>
@@ -3109,7 +3108,7 @@
                           href="${kakaoMapUrl}"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                          class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                         >
                           <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
                           <span>카카오맵</span>
@@ -3118,7 +3117,7 @@
                           href="${naverMapUrl}"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                          class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                         >
                           <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
                           <span>네이버지도</span>
@@ -3131,7 +3130,7 @@
                             href="${tmapApiUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                            class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                           >
                             <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
                             <span>티맵</span>
@@ -3141,7 +3140,7 @@
                           <button
                             type="button"
                             id="tmap-nav-btn"
-                            class="btn-outline min-h-[44px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
+                            class="btn-outline min-h-[44px] rounded-xl text-[14.5px] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap px-2"
                           >
                             <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
                             <span>티맵</span>
@@ -3153,27 +3152,27 @@
                   </div>
 
                   <!-- Transit Details -->
-                  <div class="divide-y hairline-divider text-[15px]">
+                  <div class="divide-y hairline-divider text-[16.5px]">
                     <div class="reveal-on-scroll py-4" data-reveal-key="transit-subway">
-                      <div class="flex items-center gap-2 text-[16px] font-medium mb-1.5">
+                      <div class="flex items-center gap-2 text-[18px] font-medium mb-1.5">
                         <i data-lucide="train-front" class="w-4 h-4" style="color: var(--accent);"></i>
                         <span>지하철 안내</span>
                       </div>
-                      <p class="text-[15px] leading-relaxed pl-6" style="color: var(--text-secondary);">${nl2br(state.transit.subway)}</p>
+                      <p class="text-[16.5px] leading-relaxed pl-6" style="color: var(--text-secondary);">${nl2br(state.transit.subway)}</p>
                     </div>
                     <div class="reveal-on-scroll reveal-delay-1 py-4" data-reveal-key="transit-bus">
-                      <div class="flex items-center gap-2 text-[16px] font-medium mb-1.5">
+                      <div class="flex items-center gap-2 text-[18px] font-medium mb-1.5">
                         <i data-lucide="bus" class="w-4 h-4" style="color: var(--accent);"></i>
                         <span>버스 안내</span>
                       </div>
-                      <p class="text-[15px] leading-relaxed pl-6" style="color: var(--text-secondary);">${nl2br(state.transit.bus)}</p>
+                      <p class="text-[16.5px] leading-relaxed pl-6" style="color: var(--text-secondary);">${nl2br(state.transit.bus)}</p>
                     </div>
                     <div class="reveal-on-scroll reveal-delay-2 py-4" data-reveal-key="transit-parking">
-                      <div class="flex items-center gap-2 text-[16px] font-medium mb-1.5">
+                      <div class="flex items-center gap-2 text-[18px] font-medium mb-1.5">
                         <i data-lucide="car" class="w-4 h-4" style="color: var(--accent);"></i>
                         <span>주차 안내</span>
                       </div>
-                      <p class="text-[15px] leading-relaxed pl-6" style="color: var(--text-secondary);">${nl2br(state.transit.parking)}</p>
+                      <p class="text-[16.5px] leading-relaxed pl-6" style="color: var(--text-secondary);">${nl2br(state.transit.parking)}</p>
                     </div>
                   </div>
                 </section>
@@ -3181,11 +3180,11 @@
                 <div class="mx-8 border-t hairline-divider"></div>
 
                 <!-- 6. ACCOUNTS SECTION -->
-                <section id="section-accounts" class="px-6 py-16">
+                <section id="section-accounts" class="px-5 sm:px-6 py-16">
                   <div class="reveal-on-scroll text-center mb-8" data-reveal-key="accounts-head">
-                    <p class="font-display-face text-[13px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Heartfelt Gift</p>
-                    <h2 class="text-[23px] font-medium mb-2">마음 전하실 곳</h2>
-                    <p class="text-[15px] leading-relaxed" style="color: var(--text-muted);">
+                    <p class="font-display-face text-[14.5px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Heartfelt Gift</p>
+                    <h2 class="text-[26px] font-medium mb-2">마음 전하실 곳</h2>
+                    <p class="text-[16.5px] leading-relaxed" style="color: var(--text-secondary);">
                       참석이 어려우신 분들을 위해<br />축하의 마음을 전하실 계좌번호를 안내해 드립니다.
                     </p>
                   </div>
@@ -3195,7 +3194,7 @@
                     <div class="reveal-on-scroll reveal-delay-1 accordion-item surface-card rounded-2xl overflow-hidden ${openAccordions.groom ? 'is-open' : ''}" data-side="groom" data-reveal-key="accounts-groom">
                       <button
                         type="button"
-                        class="accordion-toggle w-full min-h-[56px] px-5 flex items-center justify-between text-left font-medium text-[16.5px]"
+                        class="accordion-toggle w-full min-h-[58px] px-5 flex items-center justify-between text-left font-medium text-[18px]"
                         data-side="groom"
                         aria-expanded="${openAccordions.groom ? 'true' : 'false'}"
                       >
@@ -3207,24 +3206,24 @@
                           <div class="px-5 pb-4 divide-y hairline-divider border-t hairline-divider">
                             ${
                               groomAccounts.length === 0
-                                ? `<p class="py-4 text-sm text-center" style="color: var(--text-muted);">등록된 계좌가 없습니다.</p>`
+                                ? `<p class="py-4 text-[15.5px] text-center" style="color: var(--text-muted);">등록된 계좌가 없습니다.</p>`
                                 : groomAccounts
                                     .map(
                                       (acc) => `
                                 <div class="py-3.5 flex items-center justify-between gap-3">
                                   <div class="min-w-0">
-                                    <div class="text-[14px] mb-0.5" style="color: var(--text-muted);">
+                                    <div class="text-[15.5px] mb-0.5" style="color: var(--text-muted);">
                                       <span>${escapeHtml(acc.role)}</span>
                                       <span aria-hidden="true" class="mx-1">·</span>
                                       <span>${escapeHtml(acc.holder)}</span>
                                     </div>
-                                    <div class="text-[16px] font-medium tabular-nums truncate">
+                                    <div class="text-[17.5px] font-medium tabular-nums truncate">
                                       ${escapeHtml(acc.bank)} ${escapeHtml(acc.number)}
                                     </div>
                                   </div>
                                   <button
                                     type="button"
-                                    class="copy-account-btn btn-outline shrink-0 min-h-[42px] px-3.5 rounded-lg text-[13.5px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+                                    class="copy-account-btn btn-outline shrink-0 min-h-[42px] px-3.5 rounded-lg text-[14.5px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
                                     data-copy="${escapeHtml(acc.bank + ' ' + acc.number)}"
                                   >
                                     <i data-lucide="copy" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
@@ -3244,7 +3243,7 @@
                     <div class="reveal-on-scroll reveal-delay-2 accordion-item surface-card rounded-2xl overflow-hidden ${openAccordions.bride ? 'is-open' : ''}" data-side="bride" data-reveal-key="accounts-bride">
                       <button
                         type="button"
-                        class="accordion-toggle w-full min-h-[56px] px-5 flex items-center justify-between text-left font-medium text-[16.5px]"
+                        class="accordion-toggle w-full min-h-[58px] px-5 flex items-center justify-between text-left font-medium text-[18px]"
                         data-side="bride"
                         aria-expanded="${openAccordions.bride ? 'true' : 'false'}"
                       >
@@ -3256,24 +3255,24 @@
                           <div class="px-5 pb-4 divide-y hairline-divider border-t hairline-divider">
                             ${
                               brideAccounts.length === 0
-                                ? `<p class="py-4 text-sm text-center" style="color: var(--text-muted);">등록된 계좌가 없습니다.</p>`
+                                ? `<p class="py-4 text-[15.5px] text-center" style="color: var(--text-muted);">등록된 계좌가 없습니다.</p>`
                                 : brideAccounts
                                     .map(
                                       (acc) => `
                                 <div class="py-3.5 flex items-center justify-between gap-3">
                                   <div class="min-w-0">
-                                    <div class="text-[14px] mb-0.5" style="color: var(--text-muted);">
+                                    <div class="text-[15.5px] mb-0.5" style="color: var(--text-muted);">
                                       <span>${escapeHtml(acc.role)}</span>
                                       <span aria-hidden="true" class="mx-1">·</span>
                                       <span>${escapeHtml(acc.holder)}</span>
                                     </div>
-                                    <div class="text-[16px] font-medium tabular-nums truncate">
+                                    <div class="text-[17.5px] font-medium tabular-nums truncate">
                                       ${escapeHtml(acc.bank)} ${escapeHtml(acc.number)}
                                     </div>
                                   </div>
                                   <button
                                     type="button"
-                                    class="copy-account-btn btn-outline shrink-0 min-h-[42px] px-3.5 rounded-lg text-[13.5px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+                                    class="copy-account-btn btn-outline shrink-0 min-h-[42px] px-3.5 rounded-lg text-[14.5px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
                                     data-copy="${escapeHtml(acc.bank + ' ' + acc.number)}"
                                   >
                                     <i data-lucide="copy" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
@@ -3300,11 +3299,11 @@
                 <div class="mx-8 border-t hairline-divider"></div>
 
                 <!-- 7. GUESTBOOK SECTION -->
-                <section id="section-guestbook" class="px-6 py-16">
+                <section id="section-guestbook" class="px-5 sm:px-6 py-16">
                   <div class="reveal-on-scroll text-center mb-8" data-reveal-key="guestbook-head">
-                    <p class="font-display-face text-[13px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Guestbook</p>
-                    <h2 class="text-[23px] font-medium mb-2">${escapeHtml(state.guestbook.title || '축하의 한마디')}</h2>
-                    <p class="text-[15px] leading-relaxed" style="color: var(--text-muted);">${nl2br(state.guestbook.subtitle || '')}</p>
+                    <p class="font-display-face text-[14.5px] tracking-[0.25em] uppercase mb-2" style="color: var(--accent);">Guestbook</p>
+                    <h2 class="text-[26px] font-medium mb-2">${escapeHtml(state.guestbook.title || '축하의 한마디')}</h2>
+                    <p class="text-[16.5px] leading-relaxed" style="color: var(--text-secondary);">${nl2br(state.guestbook.subtitle || '')}</p>
                   </div>
 
                   <!-- Guestbook Form -->
@@ -3316,7 +3315,7 @@
                         maxlength="20"
                         required
                         placeholder="성함"
-                        class="w-full min-h-[44px] px-3 py-2 text-[15.5px] rounded-xl border hairline-divider focus:outline-none"
+                        class="w-full min-h-[46px] px-3 py-2 text-[16.5px] rounded-xl border hairline-divider focus:outline-none"
                         style="background-color: var(--bg-canvas); color: var(--text-primary);"
                       />
                       <input
@@ -3324,7 +3323,7 @@
                         id="gb-pin-input"
                         maxlength="8"
                         placeholder="비밀번호 (선택)"
-                        class="w-full min-h-[44px] px-3 py-2 text-[15.5px] rounded-xl border hairline-divider focus:outline-none"
+                        class="w-full min-h-[46px] px-3 py-2 text-[16.5px] rounded-xl border hairline-divider focus:outline-none"
                         style="background-color: var(--bg-canvas); color: var(--text-primary);"
                       />
                     </div>
@@ -3334,12 +3333,12 @@
                       maxlength="300"
                       required
                       placeholder="신랑·신부에게 따뜻한 축하 메시지를 남겨주세요."
-                      class="w-full px-3 py-2.5 text-[15.5px] rounded-xl border hairline-divider leading-relaxed focus:outline-none"
+                      class="w-full px-3 py-2.5 text-[16.5px] rounded-xl border hairline-divider leading-relaxed focus:outline-none"
                       style="background-color: var(--bg-canvas); color: var(--text-primary);"
                     ></textarea>
                     <button
                       type="submit"
-                      class="btn-accent w-full min-h-[46px] rounded-xl text-[15.5px] font-medium flex items-center justify-center gap-1.5"
+                      class="btn-accent w-full min-h-[48px] rounded-xl text-[16.5px] font-medium flex items-center justify-center gap-1.5"
                     >
                       <i data-lucide="pen-line" class="w-4 h-4"></i>
                       <span>축하 메시지 남기기</span>
@@ -3350,7 +3349,7 @@
                   <div id="classic-guestbook-list" class="space-y-3">
                     ${
                       entries.length === 0
-                        ? `<p class="text-center text-[15px] py-6" style="color: var(--text-muted);">첫 번째 축하 메시지를 남겨주세요.</p>`
+                        ? `<p class="text-center text-[16px] py-6" style="color: var(--text-muted);">첫 번째 축하 메시지를 남겨주세요.</p>`
                         : visibleEntries
                             .map((entry, idx) => {
                               const isDeleting = deletingGuestbookId === entry.id;
@@ -3358,17 +3357,17 @@
                         <article class="reveal-on-scroll surface-card rounded-2xl p-4" data-reveal-key="gb-entry-${escapeHtml(entry.id)}">
                           <div class="flex items-center justify-between gap-2 mb-2">
                             <div class="flex items-baseline gap-2 min-w-0">
-                              <span class="text-[15.5px] font-semibold truncate">${escapeHtml(entry.author)}</span>
-                              <span class="text-xs tabular-nums shrink-0" style="color: var(--text-muted);">${escapeHtml(entry.date)}</span>
+                              <span class="text-[17px] font-semibold truncate">${escapeHtml(entry.author)}</span>
+                              <span class="text-[13px] tabular-nums shrink-0" style="color: var(--text-muted);">${escapeHtml(entry.date)}</span>
                             </div>
                             <button
                               type="button"
                               data-gb-del-toggle="${escapeHtml(entry.id)}"
-                              class="gb-del-toggle-btn min-h-[34px] px-2.5 text-[13px] rounded-lg hover:bg-black/5 shrink-0"
+                              class="gb-del-toggle-btn min-h-[34px] px-2.5 text-[14px] rounded-lg hover:bg-black/5 shrink-0"
                               style="color: var(--text-muted);"
                             >${isDeleting ? '닫기' : '삭제'}</button>
                           </div>
-                          <p class="text-[15.5px] leading-relaxed break-keep" style="color: var(--text-secondary);">${nl2br(entry.message)}</p>
+                          <p class="text-[17px] leading-relaxed break-keep" style="color: var(--text-secondary);">${nl2br(entry.message)}</p>
                           ${
                             isDeleting
                               ? `
@@ -3404,7 +3403,7 @@
                       <button
                         type="button"
                         id="gb-expand-btn"
-                        class="btn-outline min-h-[44px] px-5 rounded-xl text-[13.5px] font-medium inline-flex items-center gap-1.5"
+                        class="btn-outline min-h-[46px] px-5 rounded-xl text-[15px] font-medium inline-flex items-center gap-1.5"
                       >
                         <span>${guestbookExpanded ? '방명록 접기' : `방명록 더보기 (${entries.length - 4}개 더)`}</span>
                         <i data-lucide="${guestbookExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
@@ -3428,7 +3427,7 @@
                     <button
                       type="button"
                       id="kakao-share-btn"
-                      class="w-full min-h-[50px] px-5 rounded-xl text-[15px] font-medium flex items-center justify-between shadow-sm transition-transform active:scale-[0.985]"
+                      class="w-full min-h-[50px] px-5 rounded-xl text-[16px] font-medium flex items-center justify-between shadow-sm transition-transform active:scale-[0.985]"
                       style="background-color: #FCE777; color: #222222;"
                     >
                       <span>카카오톡으로 청첩장 전하기</span>
@@ -3439,7 +3438,7 @@
                     <button
                       type="button"
                       id="share-link-btn"
-                      class="btn-accent w-full min-h-[50px] px-5 rounded-xl text-[15px] font-medium flex items-center justify-between shadow-sm"
+                      class="btn-accent w-full min-h-[50px] px-5 rounded-xl text-[16px] font-medium flex items-center justify-between shadow-sm"
                     >
                       <span>청첩장 주소 복사하기</span>
                       <i data-lucide="copy" class="w-4 h-4 shrink-0"></i>
@@ -3451,7 +3450,7 @@
                     <button
                       type="button"
                       id="kakao-share-btn"
-                      class="min-h-[46px] px-5 rounded-xl text-[14px] font-semibold inline-flex items-center gap-2 whitespace-nowrap shadow-sm transition-transform active:scale-[0.985]"
+                      class="min-h-[48px] px-5 rounded-xl text-[15.5px] font-semibold inline-flex items-center gap-2 whitespace-nowrap shadow-sm transition-transform active:scale-[0.985]"
                       style="background-color: #FEE500; color: #191919;"
                     >
                       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -3462,7 +3461,7 @@
                     <button
                       type="button"
                       id="share-link-btn"
-                      class="btn-outline min-h-[46px] px-5 rounded-xl text-[14px] font-medium inline-flex items-center gap-2 whitespace-nowrap"
+                      class="btn-outline min-h-[48px] px-5 rounded-xl text-[15.5px] font-medium inline-flex items-center gap-2 whitespace-nowrap"
                     >
                       <i data-lucide="share-2" class="w-4 h-4" style="color: var(--accent);"></i>
                       <span>청첩장 링크 복사</span>
@@ -3470,10 +3469,10 @@
                   </div>
                       `
                   }
-                  <p class="font-display-face text-[13px] tracking-[0.2em] uppercase" style="color: var(--text-muted);">
+                  <p class="font-display-face text-[14.5px] tracking-[0.2em] uppercase" style="color: var(--text-muted);">
                     ${escapeHtml(state.groom.englishName || state.groom.name)} &amp; ${escapeHtml(state.bride.englishName || state.bride.name)}
                   </p>
-                  <p class="text-xs opacity-75" style="color: var(--text-muted);">
+                  <p class="text-[13px] opacity-80" style="color: var(--text-muted);">
                     이 청첩장은 AI로 제작되었습니다
                   </p>
                 </footer>
@@ -4850,7 +4849,7 @@
               <div class="surface-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl" style="background-color: var(--bg-surface);">
                 <div class="w-10 h-1 rounded-full mx-auto mb-4 sm:hidden" style="background-color: var(--border-strong);"></div>
                 <div class="flex items-center justify-between mb-5">
-                  <h3 class="text-lg font-semibold">축하 연락하기</h3>
+                  <h3 class="text-[20px] font-semibold">축하 연락하기</h3>
                   <button type="button" id="close-contact-btn" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-black/5" aria-label="닫기">
                     <i data-lucide="x" class="w-5 h-5"></i>
                   </button>
@@ -4861,8 +4860,8 @@
                       (r) => `
                     <div class="py-3.5 flex items-center justify-between gap-3">
                       <div>
-                        <p class="text-[13.5px]" style="color: var(--text-muted);">${escapeHtml(r.side)}</p>
-                        <p class="text-[16px] font-medium mt-0.5">${escapeHtml(r.name)}</p>
+                        <p class="text-[14.5px]" style="color: var(--text-muted);">${escapeHtml(r.side)}</p>
+                        <p class="text-[17.5px] font-medium mt-0.5">${escapeHtml(r.name)}</p>
                       </div>
                       <div class="flex items-center gap-2">
                         <a href="tel:${escapeHtml(r.phone)}" class="btn-outline min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center" aria-label="${escapeHtml(r.name)} 전화걸기">
